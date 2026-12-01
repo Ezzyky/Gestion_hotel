@@ -16,11 +16,8 @@ exit; }
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Confirmation de suppression</title>
-    <link rel="stylesheet" href="../css/delete.css">
-</head>
-<body>
-
-<div id="my-popup" popover>
+<link rel="stylesheet" href="../css/style.css"></head>
+<body class="page-delete"><div id="my-popup" popover>
     <h3>Confirmation</h3>
 
     <p>Voulez-vous vraiment supprimer cette chambre ?</p>

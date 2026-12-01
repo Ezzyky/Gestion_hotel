@@ -23,23 +23,24 @@ if (isset($_GET['id']) && !empty($_GET['id'])) {
 <head>
     <meta charset="UTF-8">
     <title>Détails du client</title>
-<link rel="stylesheet" href="../css/client.css">
-</head>
-<body>
-<nav class="sidebar">
+<link rel="stylesheet" href="../css/style.css"></head>
+<body class="page-clients">
+   <nav class="sidebar">
     <a href="../dashboard.php" class="link-dashboard">Dashboard</a>
-    <a href="../clients/index.php" class="link-clients">Clients</a>
+    <a href="index.php" class="link-clients">Clients</a>
     <ul>
         <li><a href="../clients/Ajouter.php">Ajouter un client</a></li>
     </ul>
     <a href="../chambres/index.php" class="link-chambres">Chambres</a>
     <ul>
-        <li><a href="../chambres/Ajouter.php">Ajouter une chambre</a></li>
+        <li><a href="../chambres/ajouter.php">Ajouter une chambre</a></li>
     </ul>
     <a href="../reservations/index.php">Reservations</a>
     <ul>
-        <li><a href="../reservations/Ajouter.php">Ajouter une réservation</a></li>
+        <li><a href="../reservations/ajouter.php">Ajouter une réservation</a></li>
     </ul>
+        <a href="../auth/logout.php">Déconnexion</a>
+
 </nav>
     <h1>Détails du client <?= htmlspecialchars($client['id']) ?></h1>
     <ul>

@@ -31,11 +31,9 @@ if (isset($_GET["id"]) && !empty($_GET["id"])) {
 <head>
     <meta charset="UTF-8">
     <title>Détails de la réservation</title>
-    <link rel="stylesheet" href="../css/reservation.css">
-
+<link rel="stylesheet" href="../css/style.css">
 </head>
-<body>
-
+<body class="page-reservations">
 <nav class="sidebar">
     <a href="../dashboard.php" class="link-dashboard">Dashboard</a>
     <a href="../clients/index.php" class="link-clients">Clients</a>
@@ -44,12 +42,14 @@ if (isset($_GET["id"]) && !empty($_GET["id"])) {
     </ul>
     <a href="../chambres/index.php" class="link-chambres">Chambres</a>
     <ul>
-        <li><a href="../chambres/Ajouter.php">Ajouter une chambre</a></li>
+        <li><a href="../chambres/ajouter.php">Ajouter une chambre</a></li>
     </ul>
-    <a href="index.php">Reservations</a>
+    <a href="index.php">Réservations</a>
     <ul>
-        <li><a href="Ajouter.php">Ajouter une réservation</a></li>
+        <li><a href="ajouter.php">Ajouter une réservation</a></li>
     </ul>
+        <a href="../auth/logout.php">Déconnexion</a>
+
 </nav>
 
 <h1>Détails de la réservation <?= htmlspecialchars($reservation["id"]) ?></h1>
@@ -67,7 +67,7 @@ if (isset($_GET["id"]) && !empty($_GET["id"])) {
     <li><strong>Créée le :</strong> <?= htmlspecialchars($reservation["created_at"]) ?></li>
 </ul>
 
-<form action="index.php">
+<form action="index.php" method="GET">
     <button type="submit">Retour à la liste</button>
 </form>
 

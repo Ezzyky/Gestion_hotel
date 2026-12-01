@@ -51,10 +51,9 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Admin Login</title>
-    <link rel="stylesheet" href="/css/login.css">
+<link rel="stylesheet" href="../css/style.css">
 </head>
-<body>
-
+<body class="page-login">
     <form action="/auth/login.php" method="POST">
             <h1>login page</h1>
         <label for="email">Adresse e-mail</label><br>

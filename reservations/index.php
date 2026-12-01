@@ -49,7 +49,7 @@ if ($_SERVER["REQUEST_METHOD"] === "GET") {
     if (isset($_GET["modifier"])) {
         $id = filter_input(INPUT_GET, "id", FILTER_VALIDATE_INT);
         if ($id !== false && $id !== null && $id > 0) {
-            header("Location: Modifier.php?id=" . $id);
+            header("Location: modifier.php?id=" . $id);
             exit;
         }
     }
@@ -63,11 +63,9 @@ if ($_SERVER["REQUEST_METHOD"] === "GET") {
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Réservations</title>
-    <link rel="stylesheet" href="../css/reservation.css">
-
+<link rel="stylesheet" href="../css/style.css">
 </head>
-<body>
-
+<body class="page-reservations">
 <nav class="sidebar">
     <a href="../dashboard.php" class="link-dashboard">Dashboard</a>
     <a href="../clients/index.php" class="link-clients">Clients</a>
@@ -76,15 +74,17 @@ if ($_SERVER["REQUEST_METHOD"] === "GET") {
     </ul>
     <a href="../chambres/index.php" class="link-chambres">Chambres</a>
     <ul>
-        <li><a href="../chambres/Ajouter.php">Ajouter une chambre</a></li>
+        <li><a href="../chambres/ajouter.php">Ajouter une chambre</a></li>
     </ul>
     <a href="index.php">Réservations</a>
     <ul>
-        <li><a href="Ajouter.php">Ajouter une réservation</a></li>
+        <li><a href="ajouter.php">Ajouter une réservation</a></li>
     </ul>
+        <a href="../auth/logout.php">Déconnexion</a>
+
 </nav>
 
-<form action="Ajouter.php" method="GET">
+<form action="ajouter.php" method="GET">
     <button type="submit">Ajouter une réservation</button>
 </form>
 

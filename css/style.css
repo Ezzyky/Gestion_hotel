@@ -1,0 +1,1939 @@
+/* ============ style.css — all pages in one file ============
+   Each page picks its styles with a class on <body>:
+   page-login, page-dashboard, page-clients, page-chambres,
+   page-reservations, page-delete
+*/
+
+@import url('https://fonts.googleapis.com/css2?family=Great+Vibes&family=Montserrat:wght@500;700&display=swap');
+
+:root {
+  --violet: #667eea;
+  --violet-dark: #5568d3;
+  --purple: #764ba2;
+  --night: #2b2550;
+  --night-deep: #1c1736;
+  --page: #f2f3fa;
+  --line: #e8e9f3;
+  --muted: #6f6d8f;
+  --sidebar: 240px;
+  --shadow: 0 10px 30px rgba(43, 37, 80, 0.1);
+  --topbar: 60px;
+  --danger: #ef6f7a;
+  --danger-dark: #d9535f;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+/* =====================================================
+   LOGIN  —  <body class="page-login">
+   ===================================================== */
+body:where(.page-login) {
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  font-family: "Segoe UI", sans-serif;
+  background: linear-gradient(135deg, #667eea, #764ba2);
+  padding-top: 150px; /* Ajoute de l'espace en haut pour le texte absolu */
+  position: relative;
+}
+:where(body.page-login) form {
+  width: 100%;
+  max-width: 360px;
+  padding: 32px;
+  background: #fff;
+  border-radius: 14px;
+  box-shadow: 0 15px 40px rgba(0, 0, 0, 0.25);
+  animation: loginFadeIn 0.6s ease;
+  position: relative; /* Nécessaire pour positionner le h1 par rapport au formulaire */
+}
+:where(body.page-login) form br { display: none; }
+
+/* --- TEXTES FANCY HORS DU BLOC --- */
+:where(body.page-login) h1 {
+  font-size: 0; /* Cache le texte original "login page" */
+  position: absolute;
+  top: -110px; /* Remonte le texte au-dessus du bloc blanc */
+  left: 50%;
+  transform: translateX(-50%);
+  width: 100%;
+  text-align: center;
+  pointer-events: none; /* Évite de bloquer les clics */
+}
+
+/* Texte "Welcome" */
+:where(body.page-login) h1::before {
+  content: "Welcome"; 
+  display: block;
+  font-family: 'Great Vibes', cursive; /* Police calligraphique élégante */
+  font-size: 4.5rem;
+  color: #ffffff; /* Texte blanc pour ressortir sur le fond violet */
+  line-height: 1;
+  text-shadow: 2px 4px 10px rgba(0, 0, 0, 0.3); /* Effet d'ombre pour la profondeur */
+}
+
+/* Texte "Hotel Administration" */
+:where(body.page-login) h1::after {
+  content: "Hotel Administration"; 
+  display: block;
+  font-family: 'Montserrat', sans-serif;
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: #f8f8f8;
+  letter-spacing: 5px;
+  text-transform: uppercase;
+  margin-top: 15px;
+  text-shadow: 1px 2px 5px rgba(0, 0, 0, 0.3);
+}
+
+/* ---------------------------------- */
+:where(body.page-login) label {
+  display: block;
+  margin: 14px 0 6px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: #444;
+}
+:where(body.page-login) input {
+  width: 100%;
+  padding: 12px;
+  font-size: 1rem;
+  border: 2px solid #ddd;
+  border-radius: 8px;
+  outline: none;
+  transition: border-color 0.3s, box-shadow 0.3s;
+}
+:where(body.page-login) input:focus {
+  border-color: #667eea;
+  box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.2);
+}
+
+/* live email check */
+:where(body.page-login) #email:not(:placeholder-shown):invalid {
+  border-color: #e74c3c;
+  animation: shake 0.3s;
+}
+:where(body.page-login) #email:not(:placeholder-shown):valid {
+  border-color: #2ecc71;
+}
+
+/* error messages from PHP */
+:where(body.page-login) form span {
+  display: block;
+  min-height: 1.2em;
+  margin-top: 4px;
+  font-size: 0.8rem;
+  color: #e74c3c !important;
+}
+:where(body.page-login) button {
+  width: 100%;
+  margin-top: 20px;
+  padding: 13px;
+  font-size: 1rem;
+  font-weight: 600;
+  color: #fff;
+  background: #667eea;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background 0.3s, transform 0.2s;
+}
+:where(body.page-login) button:hover { background: #5568d3; transform: translateY(-2px); }
+:where(body.page-login) button:active { transform: translateY(0); }
+
+/* =====================================================
+   DASHBOARD  —  <body class="page-dashboard">
+   ===================================================== */
+body:where(.page-dashboard) {
+  min-height: 100vh;
+  font-family: "Segoe UI", sans-serif;
+  color: #444;
+  background: var(--page);
+}
+:where(body.page-dashboard) a { text-decoration: none; }
+:where(body.page-dashboard) a:focus-visible { outline: 3px solid var(--purple); outline-offset: 2px; }
+
+/* ---------- SIDEBAR (same as the other pages) ---------- */
+body:where(.page-dashboard)::before {
+  content: "Admin Panel";
+  position: fixed;
+  top: 0; left: 0; bottom: 0;
+  width: var(--sidebar);
+  padding-top: 14px;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  font-family: 'Great Vibes', cursive;
+  font-size: 2.3rem;
+  line-height: 34px;
+  color: #fff;
+  text-shadow: 2px 3px 8px rgba(0, 0, 0, 0.35);
+  background: linear-gradient(180deg, var(--night), var(--night-deep));
+  border-right: 3px solid var(--purple);
+  z-index: 20;
+}
+:where(body.page-dashboard) .sidebar {
+  position: fixed;
+  top: 80px; left: 0;
+  width: var(--sidebar);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 0 14px;
+  z-index: 30;
+}
+:where(body.page-dashboard) .sidebar a {
+  display: block;
+  padding: 12px 16px;
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: #c9c6e3;
+  border-radius: 8px;
+  transition: background 0.3s, color 0.3s;
+}
+:where(body.page-dashboard) .sidebar a:hover { color: #fff; background: rgba(255, 255, 255, 0.1); }
+:where(body.page-dashboard) .sidebar ul {
+  list-style: none;
+  margin-left: 16px;
+  border-left: 2px solid rgba(255, 255, 255, 0.15);
+  padding-left: 8px;
+}
+:where(body.page-dashboard) .sidebar ul a { padding: 9px 12px; font-size: 0.85rem; font-weight: 500; }
+:where(body.page-dashboard) .sidebar a.link-dashboard {
+  color: #fff;
+  background: linear-gradient(135deg, var(--violet), var(--purple));
+}
+
+/* ---------- MAIN ---------- */
+:where(body.page-dashboard) .main-content {
+  margin-left: var(--sidebar);
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+  min-height: 100vh;
+  padding: 92px 32px 24px;
+}
+
+/* ---------- TOP BAR (same purple bar) ---------- */
+:where(body.page-dashboard) .topbar {
+  position: fixed;
+  top: 0; left: var(--sidebar); right: 0;
+  height: 60px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  padding: 0 32px;
+  color: #fff;
+  background: linear-gradient(135deg, var(--violet), var(--purple));
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.18);
+  z-index: 10;
+}
+:where(body.page-dashboard) .topbar h1,
+:where(body.page-dashboard) .section-heading h2,
+:where(body.page-dashboard) .welcome h2 { font-family: 'Montserrat', sans-serif; }
+:where(body.page-dashboard) .topbar h1 { font-size: 0.85rem; letter-spacing: 3px; text-transform: uppercase; }
+:where(body.page-dashboard) .topbar > div:first-child p { display: none; }
+:where(body.page-dashboard) .admin-info { display: flex; align-items: center; gap: 10px; }
+:where(body.page-dashboard) .admin-avatar {
+  width: 36px;
+  height: 36px;
+  display: grid;
+  place-items: center;
+  font-weight: 700;
+  background: rgba(255, 255, 255, 0.22);
+  border-radius: 50%;
+}
+:where(body.page-dashboard) .admin-info strong { display: block; font-size: 0.85rem; }
+:where(body.page-dashboard) .admin-info span { font-size: 0.75rem; opacity: 0.85; }
+
+/* ---------- WELCOME BANNER ---------- */
+:where(body.page-dashboard) .welcome {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+  padding: 28px 32px;
+  color: #fff;
+  background: linear-gradient(135deg, var(--violet), var(--purple));
+  border-radius: 14px;
+  box-shadow: 0 12px 30px rgba(102, 126, 234, 0.35);
+  animation: fadeIn 0.5s ease;
+}
+:where(body.page-dashboard) .welcome h2 { margin-bottom: 6px; font-size: 1.5rem; }
+:where(body.page-dashboard) .welcome p { font-size: 0.95rem; opacity: 0.92; }
+:where(body.page-dashboard) .welcome-icon { font-size: 3.5rem; line-height: 1; }
+
+/* ---------- SECTION HEADINGS ---------- */
+:where(body.page-dashboard) .section-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 16px;
+  margin-bottom: 14px;
+}
+:where(body.page-dashboard) .section-heading h2 { font-size: 1.15rem; color: var(--night); }
+:where(body.page-dashboard) .section-heading p { font-size: 0.85rem; color: var(--muted); }
+:where(body.page-dashboard) .see-all {
+  padding: 8px 16px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  white-space: nowrap;
+  color: var(--violet-dark);
+  background: #fff;
+  border: 2px solid var(--violet);
+  border-radius: 8px;
+  transition: background 0.3s, color 0.3s;
+}
+:where(body.page-dashboard) .see-all:hover { color: #fff; background: var(--violet); }
+
+/* ---------- STAT CARDS ---------- */
+:where(body.page-dashboard) .stats-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 18px;
+}
+:where(body.page-dashboard) .stat-card {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  padding: 20px;
+  background: #fff;
+  border-radius: 12px;
+  box-shadow: var(--shadow);
+  transition: transform 0.2s, box-shadow 0.2s;
+  animation: fadeIn 0.5s ease;
+}
+:where(body.page-dashboard) .stat-card:hover { transform: translateY(-4px); box-shadow: 0 16px 34px rgba(43, 37, 80, 0.16); }
+:where(body.page-dashboard) .stat-icon,
+:where(body.page-dashboard) .activity-icon {
+  flex: 0 0 48px;
+  height: 48px;
+  display: grid;
+  place-items: center;
+  font-size: 1.4rem;
+  border-radius: 12px;
+}
+:where(body.page-dashboard) .blue { color: #4a61d1; background: #e8ecff; }
+:where(body.page-dashboard) .purple { color: #764ba2; background: #f1e9f8; }
+:where(body.page-dashboard) .green { color: #1f8a4c; background: #ddf5e6; }
+:where(body.page-dashboard) .orange { color: #b87208; background: #fff1d6; }
+:where(body.page-dashboard) .stat-info p { font-size: 0.85rem; font-weight: 600; color: var(--muted); }
+:where(body.page-dashboard) .stat-info h3 {
+  margin: 4px 0 8px;
+  font-family: 'Montserrat', sans-serif;
+  font-size: 1.8rem;
+  color: var(--night);
+}
+:where(body.page-dashboard) .stat-info a { font-size: 0.8rem; font-weight: 600; color: var(--violet-dark); }
+:where(body.page-dashboard) .stat-info a:hover { text-decoration: underline; }
+
+/* ---------- ACTIVITY ---------- */
+:where(body.page-dashboard) .activity-card {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  padding: 22px 0;
+  background: #fff;
+  border-radius: 12px;
+  box-shadow: var(--shadow);
+}
+:where(body.page-dashboard) .activity-item {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 0 24px;
+}
+:where(body.page-dashboard) .activity-item + .activity-item { border-left: 1px solid var(--line); }
+:where(body.page-dashboard) .activity-icon { border-radius: 50%; }
+:where(body.page-dashboard) .activity-item h3 { font-family: 'Montserrat', sans-serif; font-size: 1.4rem; color: var(--night); }
+:where(body.page-dashboard) .activity-item p { font-size: 0.85rem; color: var(--muted); }
+
+/* ---------- TABLE ---------- */
+:where(body.page-dashboard) .table-container {
+  overflow-x: auto;
+  background: #fff;
+  border-radius: 12px;
+  box-shadow: var(--shadow);
+}
+:where(body.page-dashboard) table { width: 100%; border-collapse: collapse; }
+:where(body.page-dashboard) th {
+  padding: 16px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  text-align: left;
+  white-space: nowrap;
+  color: #fff;
+  background: var(--night);
+}
+:where(body.page-dashboard) td {
+  padding: 14px 16px;
+  font-size: 0.9rem;
+  white-space: nowrap;
+  border-bottom: 1px solid var(--line);
+}
+:where(body.page-dashboard) td:first-child { font-weight: 600; color: var(--muted); }
+:where(body.page-dashboard) tbody tr { transition: background 0.2s; }
+:where(body.page-dashboard) tbody tr:hover { background: #f5f6ff; }
+:where(body.page-dashboard) tbody tr:last-child td { border-bottom: none; }
+:where(body.page-dashboard) .status {
+  display: inline-block;
+  padding: 4px 12px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  border-radius: 20px;
+}
+:where(body.page-dashboard) .status.en_attente { color: #8a5a00; background: #fff1d6; }
+:where(body.page-dashboard) .status.confirmee { color: #176b3a; background: #ddf5e6; }
+:where(body.page-dashboard) .status.annulee { color: #a52834; background: #fdecee; }
+:where(body.page-dashboard) .status.terminee { color: #4a4770; background: #ecebf5; }
+:where(body.page-dashboard) td.empty-message { padding: 32px 16px; text-align: center; white-space: normal; color: var(--muted); }
+
+/* ---------- FOOTER ---------- */
+:where(body.page-dashboard) footer {
+  margin-top: auto;
+  padding-top: 16px;
+  font-size: 0.8rem;
+  text-align: center;
+  color: var(--muted);
+  border-top: 1px solid var(--line);
+}
+/* ---------- SMALLER SCREENS ---------- */
+@media (max-width: 1200px) {
+  :where(body.page-dashboard) .stats-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 900px) {
+  body:where(.page-dashboard)::before { display: none; }
+  :where(body.page-dashboard) .sidebar { position: static; width: 100%; flex-direction: row; flex-wrap: wrap; align-items: center; padding: 84px 16px 0; }
+  :where(body.page-dashboard) .sidebar ul { margin: 0; padding: 0; border: none; }
+  :where(body.page-dashboard) .sidebar a { color: var(--night); background: #fff; }
+  :where(body.page-dashboard) .sidebar a.link-dashboard { color: #fff; background: linear-gradient(135deg, var(--violet), var(--purple)); }
+  :where(body.page-dashboard) .main-content { margin-left: 0; padding: 20px 16px 24px; }
+  :where(body.page-dashboard) .topbar { left: 0; padding: 0 16px; }
+  :where(body.page-dashboard) .activity-card { grid-template-columns: 1fr; gap: 18px; }
+  :where(body.page-dashboard) .activity-item + .activity-item { padding-top: 18px; border-left: none; border-top: 1px solid var(--line); }
+}
+@media (max-width: 600px) {
+  :where(body.page-dashboard) .stats-grid { grid-template-columns: 1fr; }
+  :where(body.page-dashboard) .admin-info > div:last-child,
+  :where(body.page-dashboard) .welcome-icon { display: none; }
+  :where(body.page-dashboard) .welcome { padding: 22px 20px; }
+}
+
+/* =====================================================
+   CLIENTS  —  <body class="page-clients">
+   ===================================================== */
+body:where(.page-clients) {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 18px;
+  padding: calc(var(--topbar) + 32px) 32px 40px calc(var(--sidebar) + 32px);
+  font-family: "Segoe UI", sans-serif;
+  color: #444;
+  background: var(--page);
+}
+
+/* ---------- SIDEBAR ---------- */
+body:where(.page-clients)::before {
+  content: "Admin Panel";
+  position: fixed;
+  top: 0; left: 0; bottom: 0;
+  width: var(--sidebar);
+  padding-top: 14px;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  font-family: 'Great Vibes', cursive;
+  font-size: 2.3rem;
+  line-height: 34px;
+  color: #fff;
+  text-shadow: 2px 3px 8px rgba(0, 0, 0, 0.35);
+  background: linear-gradient(180deg, var(--night), var(--night-deep));
+  border-right: 3px solid var(--purple);
+  z-index: 20;
+}
+
+/* ---------- SIDEBAR LINKS ---------- */
+:where(body.page-clients) .sidebar {
+  position: fixed;
+  top: 80px; left: 0;
+  width: var(--sidebar);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 0 14px;
+  z-index: 30;
+}
+:where(body.page-clients) .sidebar a {
+  display: block;
+  padding: 12px 16px;
+  font-size: 0.95rem;
+  font-weight: 600;
+  text-decoration: none;
+  color: #c9c6e3;
+  border-radius: 8px;
+  transition: background 0.3s, color 0.3s;
+}
+:where(body.page-clients) .sidebar a:hover { color: #fff; background: rgba(255, 255, 255, 0.1); }
+
+/* submenu */
+:where(body.page-clients) .sidebar ul {
+  list-style: none;
+  margin-left: 16px;
+  border-left: 2px solid rgba(255, 255, 255, 0.15);
+  padding-left: 8px;
+}
+:where(body.page-clients) .sidebar ul a { padding: 9px 12px; font-size: 0.85rem; font-weight: 500; }
+
+/* current section */
+:where(body.page-clients) .sidebar a.link-clients {
+  color: #fff;
+  background: linear-gradient(135deg, var(--violet), var(--purple));
+}
+
+/* ---------- TOP BAR ---------- */
+body:where(.page-clients)::after {
+  content: "Hotel Administration";
+  position: fixed;
+  top: 0; left: var(--sidebar); right: 0;
+  height: var(--topbar);
+  padding: 0 32px;
+  display: flex;
+  align-items: center;
+  font-family: 'Montserrat', sans-serif;
+  font-size: 0.85rem;
+  font-weight: 700;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: #fff;
+  background: linear-gradient(135deg, var(--violet), var(--purple));
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.18);
+  z-index: 10;
+}
+body:where(.page-clients):has(table)::after { content: "Clients"; }
+body:where(.page-clients):has(button[name="ajouter"])::after { content: "Clients  /  Ajouter"; white-space: pre; }
+body:where(.page-clients):has(#modifier)::after { content: "Clients  /  Modifier"; white-space: pre; }
+body:where(.page-clients):has(> ul)::after { content: "Clients  /  Détails"; white-space: pre; }
+
+/* ---------- PAGE TITLES ---------- */
+:where(body.page-clients) form > h1,
+body:where(.page-clients) > h1 {
+  font-family: 'Montserrat', sans-serif;
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--night);
+}
+:where(body.page-clients) form > h1 {
+  width: 100%; 
+  margin-bottom: 6px;
+  padding-bottom: 14px;
+  border-bottom: 3px solid var(--violet);
+}
+
+/* ---------- FORM CARD (Ajouter / Modifier) ---------- */
+:where(body.page-clients) form:has(> h1) {
+  width: 100%;
+  max-width: 100%; /* Forces card to take the full width of the screen */
+  padding: 25px 30px;
+  background: #fff;
+  border-radius: 12px;
+  box-shadow: 0 10px 30px rgba(43, 37, 80, 0.12);
+  animation: fadeIn 0.5s ease;
+  
+  /* Flexbox for a spacious horizontal layout */
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center; 
+  gap: 15px 20px; /* Spacing between fields */
+}
+:where(body.page-clients) form br { display: none; }
+:where(body.page-clients) label {
+  display: inline-block;
+  width: auto;
+  margin: 0;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: #444;
+  text-transform: capitalize;
+  white-space: nowrap;
+}
+
+/* --- INPUTS taking up space --- */
+:where(body.page-clients) input:not([type="hidden"]),
+:where(body.page-clients) select {
+  display: inline-block;
+  width: auto; 
+  /* flex: grow shrink basis. Basis of 220px ensures they are wide and fill the line */
+  flex: 1 1 220px; 
+  min-width: 180px; /* Prevents them from getting too narrow */
+  padding: 12px;
+  font-size: 0.95rem;
+  font-family: inherit;
+  color: #333;
+  background: #fff;
+  border: 2px solid #ddd;
+  border-radius: 8px;
+  outline: none;
+  transition: border-color 0.3s, box-shadow 0.3s;
+}
+:where(body.page-clients) select { cursor: pointer; }
+:where(body.page-clients) input::placeholder { color: #aaa; }
+:where(body.page-clients) input:focus,
+:where(body.page-clients) select:focus {
+  border-color: var(--violet);
+  box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.2);
+}
+
+/* live email check */
+:where(body.page-clients) #email:not(:placeholder-shown):invalid { border-color: #e74c3c; animation: shake 0.3s; }
+:where(body.page-clients) #email:not(:placeholder-shown):valid { border-color: #2ecc71; }
+
+/* error messages from PHP */
+:where(body.page-clients) form span {
+  display: inline-block;
+  width: 100%; /* Forces error text to break to a new line if it appears */
+  margin: 0;
+  font-size: 0.75rem;
+  color: #e74c3c !important;
+}
+
+/* ---------- BUTTONS ---------- */
+:where(body.page-clients) button {
+  width: 100%;
+  margin-top: 20px;
+  padding: 13px;
+  font-size: 1rem;
+  font-weight: 600;
+  font-family: inherit;
+  color: #fff;
+  background: var(--violet);
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background 0.3s, transform 0.2s, color 0.3s;
+}
+:where(body.page-clients) button:hover { background: var(--violet-dark); transform: translateY(-2px); }
+:where(body.page-clients) button:active { transform: translateY(0); }
+
+/* Submit button inside horizontal form */
+:where(body.page-clients) form:has(> h1) button {
+  width: auto;
+  margin: 0;
+  margin-left: auto; /* Pushes the button to the far right of the screen */
+  padding: 12px 35px;
+}
+
+/* buttons outside the card */
+body:where(.page-clients) > form:not(:has(> h1)) button {
+  width: auto;
+  margin-top: 0;
+  padding: 11px 26px;
+}
+
+/* "Retour à la liste" */
+:where(body.page-clients) button[name^="Retour"] {
+  color: var(--violet);
+  background: #fff;
+  border: 2px solid var(--violet);
+}
+:where(body.page-clients) button[name^="Retour"]:hover { color: #fff; background: var(--violet); }
+
+/* index: "ADD NEW" */
+body:where(.page-clients) > form[action="Ajouter.php"] button {
+  display: inline-flex;
+  align-items: center;
+  background: linear-gradient(135deg, var(--violet), var(--purple));
+  box-shadow: 0 6px 16px rgba(102, 126, 234, 0.4);
+}
+body:where(.page-clients) > form[action="Ajouter.php"] button::before {
+  content: "+";
+  margin-right: 10px;
+  font-size: 1.3rem;
+  line-height: 1;
+}
+
+/* ---------- TABLE ---------- */
+:where(body.page-clients) table {
+  width: 100%;
+  max-width: 1100px;
+  border-collapse: separate;
+  border-spacing: 0;
+  background: #fff;
+  border-radius: 10px;
+  overflow: hidden;
+  box-shadow: 0 10px 30px rgba(43, 37, 80, 0.12);
+  animation: fadeIn 0.5s ease;
+}
+:where(body.page-clients) th {
+  padding: 18px 16px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  text-align: left;
+  color: #fff;
+  background: var(--night);
+}
+:where(body.page-clients) td {
+  padding: 14px 16px;
+  font-size: 0.9rem;
+  vertical-align: middle;
+  border-bottom: 1px solid var(--line);
+}
+:where(body.page-clients) td:first-child { font-weight: 600; color: #8a88a8; }
+:where(body.page-clients) tbody tr { transition: background 0.2s; }
+:where(body.page-clients) tbody tr:hover { background: #f5f6ff; }
+:where(body.page-clients) tbody tr:last-child td { border-bottom: none; }
+
+/* action buttons */
+:where(body.page-clients) td:last-child { font-size: 0; white-space: nowrap; }
+:where(body.page-clients) td form { display: inline-block; margin: 0; }
+:where(body.page-clients) td button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 32px;
+  margin: 0;
+  padding: 0;
+  font-size: 0;
+  border-radius: 0;
+}
+:where(body.page-clients) td button:hover { transform: none; filter: brightness(0.92); }
+:where(body.page-clients) td form:first-child button { border-radius: 6px 0 0 6px; }
+:where(body.page-clients) td form:last-child button { border-radius: 0 6px 6px 0; }
+:where(body.page-clients) td button::before {
+  content: "";
+  width: 16px;
+  height: 16px;
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: contain;
+}
+:where(body.page-clients) td button[name="details"] { background: var(--violet); }
+:where(body.page-clients) td button[name="Modifier"] { background: #f7b955; }
+:where(body.page-clients) td button[name="Supprimer"] { background: #ef6f7a; }
+:where(body.page-clients) td button[name="details"]::before {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='white'%3E%3Cpath d='M12 4.5C7 4.5 2.7 7.6 1 12c1.7 4.4 6 7.5 11 7.5s9.3-3.1 11-7.5c-1.7-4.4-6-7.5-11-7.5zM12 17a5 5 0 1 1 0-10 5 5 0 0 1 0 10zm0-8a3 3 0 1 0 0 6 3 3 0 0 0 0-6z'/%3E%3C/svg%3E");
+}
+:where(body.page-clients) td button[name="Modifier"]::before {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='white'%3E%3Cpath d='M3 17.25V21h3.75L17.81 9.94l-3.75-3.75L3 17.25zM20.71 7.04a1 1 0 0 0 0-1.41l-2.34-2.34a1 1 0 0 0-1.41 0l-1.83 1.83 3.75 3.75 1.83-1.83z'/%3E%3C/svg%3E");
+}
+:where(body.page-clients) td button[name="Supprimer"]::before {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='white'%3E%3Cpath d='M6 19c0 1.1.9 2 2 2h8c1.1 0 2-.9 2-2V7H6v12zM19 4h-3.5l-1-1h-5l-1 1H5v2h14V4z'/%3E%3C/svg%3E");
+}
+
+/* ---------- DETAILS ---------- */
+body:where(.page-clients) > ul {
+  list-style: none;
+  width: 100%;
+  max-width: 560px;
+  padding: 10px 28px;
+  background: #fff;
+  border-radius: 12px;
+  box-shadow: 0 10px 30px rgba(43, 37, 80, 0.12);
+  animation: fadeIn 0.5s ease;
+}
+body:where(.page-clients) > ul li {
+  display: flex;
+  gap: 12px;
+  padding: 14px 0;
+  border-bottom: 1px solid var(--line);
+  word-break: break-word;
+}
+body:where(.page-clients) > ul li:last-child { border-bottom: none; }
+body:where(.page-clients) > ul li strong {
+  flex: 0 0 110px;
+  font-size: 0.85rem;
+  color: var(--violet);
+}
+
+/* ---------- INDEX : compteur "Affichage de ... à ..." ---------- */
+body:where(.page-clients):has(table) > p {
+  padding: 10px 18px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--night);
+  background: #fff;
+  border-left: 4px solid var(--violet);
+  border-radius: 8px;
+  box-shadow: 0 4px 14px rgba(43, 37, 80, 0.08);
+}
+
+/* ---------- INDEX : message "Aucun client" ---------- */
+/* td:last-child kaydir font-size: 0, hadi katrje3 l message yban */
+:where(body.page-clients) td[colspan]:last-child {
+  padding: 32px 16px;
+  font-size: 0.95rem;
+  font-weight: 500;
+  text-align: center;
+  white-space: normal;
+  color: #8a88a8;
+}
+
+/* khbbi l message ila kanin clients mourah */
+:where(body.page-clients) tbody tr:has(> td[colspan]):not(:last-child) { display: none; }
+
+/* ---------- INDEX : pagination ---------- */
+body:where(.page-clients) > table + div {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  max-width: 1100px;
+  margin-top: 0 !important; /* kayghleb 3la style="margin-top: 20px" */
+}
+body:where(.page-clients) > table + div a,
+body:where(.page-clients) > table + div strong {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 38px;
+  height: 38px;
+  padding: 0 14px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  text-decoration: none;
+  border: 2px solid var(--line);
+  border-radius: 8px;
+}
+body:where(.page-clients) > table + div a {
+  color: var(--violet);
+  background: #fff;
+  transition: background 0.3s, color 0.3s, border-color 0.3s, transform 0.2s;
+}
+body:where(.page-clients) > table + div a:hover {
+  color: #fff;
+  background: var(--violet);
+  border-color: var(--violet);
+  transform: translateY(-2px);
+}
+body:where(.page-clients) > table + div a:focus-visible {
+  outline: 3px solid var(--purple);
+  outline-offset: 2px;
+}
+
+/* page courante */
+body:where(.page-clients) > table + div strong {
+  color: #fff;
+  background: linear-gradient(135deg, var(--violet), var(--purple));
+  border-color: transparent;
+  box-shadow: 0 6px 16px rgba(102, 126, 234, 0.4);
+}
+/* ---------- MOBILE ---------- */
+@media (max-width: 900px) {
+  body:where(.page-clients) { padding: calc(var(--topbar) + 24px) 16px 32px; }
+  body:where(.page-clients)::before { display: none; }
+  body:where(.page-clients)::after { left: 0; padding: 0 16px; }
+  :where(body.page-clients) .sidebar { position: static; width: 100%; flex-direction: row; flex-wrap: wrap; align-items: center; padding: 0; }
+  :where(body.page-clients) .sidebar ul { margin: 0; padding: 0; border: none; }
+  :where(body.page-clients) .sidebar a { color: var(--night); background: #fff; }
+  :where(body.page-clients) .sidebar a.link-clients { color: #fff; }
+  :where(body.page-clients) table { display: block; overflow-x: auto; }
+}
+
+/* =====================================================
+   CHAMBRES  —  <body class="page-chambres">
+   ===================================================== */
+body:where(.page-chambres) {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 18px;
+  padding: calc(var(--topbar) + 32px) 32px 40px calc(var(--sidebar) + 32px);
+  font-family: "Segoe UI", sans-serif;
+  color: #444;
+  background: var(--page);
+}
+
+/* ---------- SIDEBAR ---------- */
+body:where(.page-chambres)::before {
+  content: "Admin Panel";
+  position: fixed;
+  top: 0; left: 0; bottom: 0;
+  width: var(--sidebar);
+  padding-top: 14px;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  font-family: 'Great Vibes', cursive;
+  font-size: 2.3rem;
+  line-height: 34px;
+  color: #fff;
+  text-shadow: 2px 3px 8px rgba(0, 0, 0, 0.35);
+  background: linear-gradient(180deg, var(--night), var(--night-deep));
+  border-right: 3px solid var(--purple);
+  z-index: 20;
+}
+
+/* ---------- SIDEBAR LINKS ---------- */
+:where(body.page-chambres) .sidebar {
+  position: fixed;
+  top: 80px; left: 0;
+  width: var(--sidebar);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 0 14px;
+  z-index: 30;
+}
+:where(body.page-chambres) .sidebar a {
+  display: block;
+  padding: 12px 16px;
+  font-size: 0.95rem;
+  font-weight: 600;
+  text-decoration: none;
+  color: #c9c6e3;
+  border-radius: 8px;
+  transition: background 0.3s, color 0.3s;
+}
+:where(body.page-chambres) .sidebar a:hover { color: #fff; background: rgba(255, 255, 255, 0.1); }
+
+/* submenu */
+:where(body.page-chambres) .sidebar ul {
+  list-style: none;
+  margin-left: 16px;
+  border-left: 2px solid rgba(255, 255, 255, 0.15);
+  padding-left: 8px;
+}
+:where(body.page-chambres) .sidebar ul a { padding: 9px 12px; font-size: 0.85rem; font-weight: 500; }
+
+/* current section */
+:where(body.page-chambres) .sidebar a.link-chambres {
+  color: #fff;
+  background: linear-gradient(135deg, var(--violet), var(--purple));
+}
+
+/* ---------- TOP BAR ---------- */
+body:where(.page-chambres)::after {
+  content: "Hotel Administration";
+  position: fixed;
+  top: 0; left: var(--sidebar); right: 0;
+  height: var(--topbar);
+  padding: 0 32px;
+  display: flex;
+  align-items: center;
+  font-family: 'Montserrat', sans-serif;
+  font-size: 0.85rem;
+  font-weight: 700;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: #fff;
+  background: linear-gradient(135deg, var(--violet), var(--purple));
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.18);
+  z-index: 10;
+}
+body:where(.page-chambres):has(table)::after { content: "Chambres"; }
+body:where(.page-chambres):has(button[name="ajouter"])::after { content: "Chambres  /  Ajouter"; white-space: pre; }
+body:where(.page-chambres):has(button[name="modifier"])::after { content: "Chambres  /  Modifier"; white-space: pre; }
+body:where(.page-chambres):has(> ul)::after { content: "Chambres  /  Détails"; white-space: pre; }
+
+/* ---------- PAGE TITLES ---------- */
+:where(body.page-chambres) form > h1,
+body:where(.page-chambres) > h1 {
+  font-family: 'Montserrat', sans-serif;
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--night);
+}
+:where(body.page-chambres) form > h1 {
+  width: 100%; 
+  margin-bottom: 6px;
+  padding-bottom: 14px;
+  border-bottom: 3px solid var(--violet);
+}
+
+/* ---------- FORM CARD (Ajouter / Modifier) ---------- */
+:where(body.page-chambres) form:has(> h1) {
+  width: 100%;
+  max-width: 100%; /* Forces card to take the full width of the screen */
+  padding: 25px 30px;
+  background: #fff;
+  border-radius: 12px;
+  box-shadow: 0 10px 30px rgba(43, 37, 80, 0.12);
+  animation: fadeIn 0.5s ease;
+  
+  /* Flexbox for a spacious horizontal layout */
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center; 
+  gap: 15px 20px; /* Spacing between fields */
+}
+:where(body.page-chambres) form br { display: none; }
+:where(body.page-chambres) label {
+  display: inline-block;
+  width: auto;
+  margin: 0;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: #444;
+  text-transform: capitalize;
+  white-space: nowrap;
+}
+
+/* --- INPUTS taking up space --- */
+:where(body.page-chambres) input:not([type="hidden"]),
+:where(body.page-chambres) select,
+:where(body.page-chambres) textarea {
+  display: inline-block;
+  width: auto; 
+  /* flex: grow shrink basis. Basis of 220px ensures they are wide and fill the line */
+  flex: 1 1 220px; 
+  min-width: 180px; /* Prevents them from getting too narrow */
+  padding: 12px;
+  font-size: 0.95rem;
+  font-family: inherit;
+  color: #333;
+  background: #fff;
+  border: 2px solid #ddd;
+  border-radius: 8px;
+  outline: none;
+  transition: border-color 0.3s, box-shadow 0.3s;
+}
+:where(body.page-chambres) select { cursor: pointer; }
+:where(body.page-chambres) textarea { flex-basis: 100%; min-height: 110px; resize: vertical; }
+:where(body.page-chambres) input::placeholder,
+:where(body.page-chambres) textarea::placeholder { color: #aaa; }
+:where(body.page-chambres) input:focus,
+:where(body.page-chambres) select:focus,
+:where(body.page-chambres) textarea:focus {
+  border-color: var(--violet);
+  box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.2);
+}
+
+/* error messages from PHP */
+:where(body.page-chambres) form span {
+  display: inline-block;
+  width: 100%; /* Forces error text to break to a new line if it appears */
+  margin: 0;
+  font-size: 0.75rem;
+  color: #e74c3c !important;
+}
+
+/* ---------- CAPACITY NOTE (follows the selected type) ---------- */
+:where(body.page-chambres) .capacite-note {
+  display: none;
+  width: 100%;
+  padding: 10px 14px;
+  font-size: 0.85rem;
+  color: var(--violet-dark);
+  background: #f0f2ff;
+  border-left: 4px solid var(--violet);
+  border-radius: 6px;
+}
+:where(body.page-chambres) form:has(#type option[value="simple"]:checked) .note-simple,
+:where(body.page-chambres) form:has(#type option[value="double"]:checked) .note-double,
+:where(body.page-chambres) form:has(#type option[value="twin"]:checked) .note-twin,
+:where(body.page-chambres) form:has(#type option[value="triple"]:checked) .note-triple,
+:where(body.page-chambres) form:has(#type option[value="familiale"]:checked) .note-familiale,
+:where(body.page-chambres) form:has(#type option[value="suite"]:checked) .note-suite {
+  display: block;
+}
+
+/* ---------- BUTTONS ---------- */
+:where(body.page-chambres) button {
+  width: 100%;
+  margin-top: 20px;
+  padding: 13px;
+  font-size: 1rem;
+  font-weight: 600;
+  font-family: inherit;
+  color: #fff;
+  background: var(--violet);
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background 0.3s, transform 0.2s, color 0.3s;
+}
+:where(body.page-chambres) button:hover { background: var(--violet-dark); transform: translateY(-2px); }
+:where(body.page-chambres) button:active { transform: translateY(0); }
+
+/* Submit button inside horizontal form */
+:where(body.page-chambres) form:has(> h1) button {
+  width: auto;
+  margin: 0;
+  margin-left: auto; /* Pushes the button to the far right of the screen */
+  padding: 12px 35px;
+}
+
+/* buttons outside the card */
+body:where(.page-chambres) > form:not(:has(> h1)) button {
+  width: auto;
+  margin-top: 0;
+  padding: 11px 26px;
+}
+
+/* "Retour à la liste" */
+:where(body.page-chambres) button[name^="Retour"] {
+  color: var(--violet);
+  background: #fff;
+  border: 2px solid var(--violet);
+}
+:where(body.page-chambres) button[name^="Retour"]:hover { color: #fff; background: var(--violet); }
+
+/* index: "ADD NEW" */
+body:where(.page-chambres) > form[action="ajouter.php"] button {
+  display: inline-flex;
+  align-items: center;
+  background: linear-gradient(135deg, var(--violet), var(--purple));
+  box-shadow: 0 6px 16px rgba(102, 126, 234, 0.4);
+}
+body:where(.page-chambres) > form[action="ajouter.php"] button::before {
+  content: "+";
+  margin-right: 10px;
+  font-size: 1.3rem;
+  line-height: 1;
+}
+
+/* ---------- TABLE ---------- */
+:where(body.page-chambres) table {
+  width: 100%;
+  max-width: 1100px;
+  border-collapse: separate;
+  border-spacing: 0;
+  background: #fff;
+  border-radius: 10px;
+  overflow: hidden;
+  box-shadow: 0 10px 30px rgba(43, 37, 80, 0.12);
+  animation: fadeIn 0.5s ease;
+}
+:where(body.page-chambres) th {
+  padding: 18px 16px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  text-align: left;
+  color: #fff;
+  background: var(--night);
+}
+:where(body.page-chambres) td {
+  padding: 14px 16px;
+  font-size: 0.9rem;
+  vertical-align: middle;
+  border-bottom: 1px solid var(--line);
+}
+:where(body.page-chambres) td:first-child { font-weight: 600; color: #8a88a8; }
+:where(body.page-chambres) tbody tr { transition: background 0.2s; }
+:where(body.page-chambres) tbody tr:hover { background: #f5f6ff; }
+:where(body.page-chambres) tbody tr:last-child td { border-bottom: none; }
+
+/* action buttons */
+:where(body.page-chambres) td:last-child { font-size: 0; white-space: nowrap; }
+:where(body.page-chambres) td form { display: inline-block; margin: 0; }
+:where(body.page-chambres) td button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 32px;
+  margin: 0;
+  padding: 0;
+  font-size: 0;
+  border-radius: 0;
+}
+:where(body.page-chambres) td button:hover { transform: none; filter: brightness(0.92); }
+:where(body.page-chambres) td form:first-child button { border-radius: 6px 0 0 6px; }
+:where(body.page-chambres) td form:last-child button { border-radius: 0 6px 6px 0; }
+:where(body.page-chambres) td button::before {
+  content: "";
+  width: 16px;
+  height: 16px;
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: contain;
+}
+:where(body.page-chambres) td button[name="details"] { background: var(--violet); }
+:where(body.page-chambres) td button[name="Modifier"] { background: #f7b955; }
+:where(body.page-chambres) td button[name="supprimer"] { background: #ef6f7a; }
+:where(body.page-chambres) td button[name="details"]::before {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='white'%3E%3Cpath d='M12 4.5C7 4.5 2.7 7.6 1 12c1.7 4.4 6 7.5 11 7.5s9.3-3.1 11-7.5c-1.7-4.4-6-7.5-11-7.5zM12 17a5 5 0 1 1 0-10 5 5 0 0 1 0 10zm0-8a3 3 0 1 0 0 6 3 3 0 0 0 0-6z'/%3E%3C/svg%3E");
+}
+:where(body.page-chambres) td button[name="Modifier"]::before {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='white'%3E%3Cpath d='M3 17.25V21h3.75L17.81 9.94l-3.75-3.75L3 17.25zM20.71 7.04a1 1 0 0 0 0-1.41l-2.34-2.34a1 1 0 0 0-1.41 0l-1.83 1.83 3.75 3.75 1.83-1.83z'/%3E%3C/svg%3E");
+}
+:where(body.page-chambres) td button[name="supprimer"]::before {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='white'%3E%3Cpath d='M6 19c0 1.1.9 2 2 2h8c1.1 0 2-.9 2-2V7H6v12zM19 4h-3.5l-1-1h-5l-1 1H5v2h14V4z'/%3E%3C/svg%3E");
+}
+
+/* ---------- DETAILS ---------- */
+body:where(.page-chambres) > ul {
+  list-style: none;
+  width: 100%;
+  max-width: 560px;
+  padding: 10px 28px;
+  background: #fff;
+  border-radius: 12px;
+  box-shadow: 0 10px 30px rgba(43, 37, 80, 0.12);
+  animation: fadeIn 0.5s ease;
+}
+body:where(.page-chambres) > ul li {
+  display: flex;
+  gap: 12px;
+  padding: 14px 0;
+  border-bottom: 1px solid var(--line);
+  word-break: break-word;
+}
+body:where(.page-chambres) > ul li:last-child { border-bottom: none; }
+body:where(.page-chambres) > ul li strong {
+  flex: 0 0 110px;
+  font-size: 0.85rem;
+  color: var(--violet);
+}
+
+/* ---------- INDEX : compteur "Affichage de ... à ..." ---------- */
+body:where(.page-chambres):has(table) > p {
+  padding: 10px 18px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--night);
+  background: #fff;
+  border-left: 4px solid var(--violet);
+  border-radius: 8px;
+  box-shadow: 0 4px 14px rgba(43, 37, 80, 0.08);
+}
+
+/* ---------- INDEX : message "Aucune chambre" ---------- */
+/* td:last-child kaydir font-size: 0, hadi katrje3 l message yban */
+:where(body.page-chambres) td[colspan]:last-child {
+  padding: 32px 16px;
+  font-size: 0.95rem;
+  font-weight: 500;
+  text-align: center;
+  white-space: normal;
+  color: #8a88a8;
+}
+
+/* ---------- INDEX : pagination ---------- */
+body:where(.page-chambres) > table + div {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  max-width: 1100px;
+  margin-top: 0 !important; /* kayghleb 3la style="margin-top: 20px" */
+}
+body:where(.page-chambres) > table + div a,
+body:where(.page-chambres) > table + div strong {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 38px;
+  height: 38px;
+  padding: 0 14px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  text-decoration: none;
+  border: 2px solid var(--line);
+  border-radius: 8px;
+}
+body:where(.page-chambres) > table + div a {
+  color: var(--violet);
+  background: #fff;
+  transition: background 0.3s, color 0.3s, border-color 0.3s, transform 0.2s;
+}
+body:where(.page-chambres) > table + div a:hover {
+  color: #fff;
+  background: var(--violet);
+  border-color: var(--violet);
+  transform: translateY(-2px);
+}
+body:where(.page-chambres) > table + div a:focus-visible {
+  outline: 3px solid var(--purple);
+  outline-offset: 2px;
+}
+
+/* page courante */
+body:where(.page-chambres) > table + div strong {
+  color: #fff;
+  background: linear-gradient(135deg, var(--violet), var(--purple));
+  border-color: transparent;
+  box-shadow: 0 6px 16px rgba(102, 126, 234, 0.4);
+}
+/* ---------- MOBILE ---------- */
+@media (max-width: 900px) {
+  body:where(.page-chambres) { padding: calc(var(--topbar) + 24px) 16px 32px; }
+  body:where(.page-chambres)::before { display: none; }
+  body:where(.page-chambres)::after { left: 0; padding: 0 16px; }
+  :where(body.page-chambres) .sidebar { position: static; width: 100%; flex-direction: row; flex-wrap: wrap; align-items: center; padding: 0; }
+  :where(body.page-chambres) .sidebar ul { margin: 0; padding: 0; border: none; }
+  :where(body.page-chambres) .sidebar a { color: var(--night); background: #fff; }
+  :where(body.page-chambres) .sidebar a.link-chambres { color: #fff; }
+  :where(body.page-chambres) table { display: block; overflow-x: auto; }
+}
+
+/* =====================================================
+   RÉSERVATIONS  —  <body class="page-reservations">
+   ===================================================== */
+body:where(.page-reservations) {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 18px;
+  padding: calc(var(--topbar) + 32px) 32px 40px;
+  font-family: "Segoe UI", sans-serif;
+  color: #444;
+  background: var(--page);
+}
+
+/* pages with the menu keep room for it */
+body:where(.page-reservations):has(.sidebar) {
+  align-items: flex-start;
+  padding-left: calc(var(--sidebar) + 32px);
+}
+
+/* ---------- SIDEBAR ---------- */
+body:where(.page-reservations):has(.sidebar)::before {
+  content: "Admin Panel";
+  position: fixed;
+  top: 0; left: 0; bottom: 0;
+  width: var(--sidebar);
+  padding-top: 14px;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  font-family: 'Great Vibes', cursive;
+  font-size: 2.3rem;
+  line-height: 34px;
+  color: #fff;
+  text-shadow: 2px 3px 8px rgba(0, 0, 0, 0.35);
+  background: linear-gradient(180deg, var(--night), var(--night-deep));
+  border-right: 3px solid var(--purple);
+  z-index: 20;
+}
+:where(body.page-reservations) .sidebar {
+  position: fixed;
+  top: 80px; left: 0;
+  width: var(--sidebar);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 0 14px;
+  z-index: 30;
+}
+:where(body.page-reservations) .sidebar a {
+  display: block;
+  padding: 12px 16px;
+  font-size: 0.95rem;
+  font-weight: 600;
+  text-decoration: none;
+  color: #c9c6e3;
+  border-radius: 8px;
+  transition: background 0.3s, color 0.3s;
+}
+:where(body.page-reservations) .sidebar a:hover { color: #fff; background: rgba(255, 255, 255, 0.1); }
+:where(body.page-reservations) .sidebar ul {
+  list-style: none;
+  margin-left: 16px;
+  border-left: 2px solid rgba(255, 255, 255, 0.15);
+  padding-left: 8px;
+}
+:where(body.page-reservations) .sidebar ul a { padding: 9px 12px; font-size: 0.85rem; font-weight: 500; }
+
+/* current section */
+:where(body.page-reservations) .sidebar > a[href="index.php"],
+:where(body.page-reservations) .sidebar > a[href="../reservations/index.php"] {
+  color: #fff;
+  background: linear-gradient(135deg, var(--violet), var(--purple));
+}
+
+/* ---------- TOP BAR ---------- */
+body:where(.page-reservations)::after {
+  content: "Hotel Administration";
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  height: var(--topbar);
+  padding: 0 32px;
+  display: flex;
+  align-items: center;
+  font-family: 'Montserrat', sans-serif;
+  font-size: 0.85rem;
+  font-weight: 700;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  white-space: pre;
+  color: #fff;
+  background: linear-gradient(135deg, var(--violet), var(--purple));
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.18);
+  z-index: 10;
+}
+body:where(.page-reservations):has(.sidebar)::after { left: var(--sidebar); }
+body:where(.page-reservations):has(table)::after { content: "Réservations"; }
+body:where(.page-reservations):has(button[name="ajouter"])::after { content: "Réservations  /  Ajouter"; }
+body:where(.page-reservations):has(> h2)::after { content: "Réservations  /  Modifier"; }
+body:where(.page-reservations):has(> ul)::after { content: "Réservations  /  Détails"; }
+
+/* ---------- PAGE TITLES ---------- */
+:where(body.page-reservations) h1,
+:where(body.page-reservations) h2 {
+  width: 100%;
+  max-width: 900px;
+  padding-bottom: 14px;
+  font-family: 'Montserrat', sans-serif;
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--night);
+  border-bottom: 3px solid var(--violet);
+}
+
+/* ---------- FORM CARD (Ajouter / Modifier) : 2 columns ---------- */
+:where(body.page-reservations) form:has(#client_id) {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: 24px;
+  align-content: start;
+  width: 100%;
+  max-width: 900px;
+  padding: 26px 30px 30px;
+  background: #fff;
+  border-radius: 12px;
+  box-shadow: 0 10px 30px rgba(43, 37, 80, 0.12);
+  animation: fadeIn 0.5s ease;
+}
+:where(body.page-reservations) form br { display: none; }
+:where(body.page-reservations) form:has(#client_id) > h1 { grid-column: 1 / -1; margin-bottom: 20px; }
+
+/* each label / field / error goes to its own cell */
+:where(body.page-reservations) label[for="client_id"] { grid-area: 3 / 1; }
+:where(body.page-reservations) #client_id { grid-area: 4 / 1; }
+:where(body.page-reservations) #client_id + span { grid-area: 5 / 1; }
+:where(body.page-reservations) label[for="room_id"] { grid-area: 3 / 2; }
+:where(body.page-reservations) #room_id { grid-area: 4 / 2; }
+:where(body.page-reservations) #room_id + span { grid-area: 5 / 2; }
+:where(body.page-reservations) label[for="date_arrivee"] { grid-area: 6 / 1; }
+:where(body.page-reservations) #date_arrivee { grid-area: 7 / 1; }
+:where(body.page-reservations) #date_arrivee + span { grid-area: 8 / 1; }
+:where(body.page-reservations) label[for="date_depart"] { grid-area: 6 / 2; }
+:where(body.page-reservations) #date_depart { grid-area: 7 / 2; }
+:where(body.page-reservations) #date_depart + span { grid-area: 8 / 2; }
+:where(body.page-reservations) label[for="nombre_personnes"] { grid-area: 9 / 1; }
+:where(body.page-reservations) #nombre_personnes { grid-area: 10 / 1; }
+:where(body.page-reservations) #nombre_personnes + span { grid-area: 11 / 1; }
+:where(body.page-reservations) label[for="status"] { grid-area: 9 / 2; }
+:where(body.page-reservations) #status { grid-area: 10 / 2; }
+:where(body.page-reservations) #status + span { grid-area: 11 / 2; }
+:where(body.page-reservations) label {
+  margin-bottom: 6px;
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+:where(body.page-reservations) input:not([type="hidden"]),
+:where(body.page-reservations) select {
+  width: 100%;
+  min-width: 0;
+  height: 48px;
+  padding: 0 12px;
+  font-family: inherit;
+  font-size: 0.95rem;
+  color: #333;
+  background-color: #fff;
+  border: 2px solid #ddd;
+  border-radius: 8px;
+  outline: none;
+  transition: border-color 0.3s, box-shadow 0.3s;
+}
+:where(body.page-reservations) select { cursor: pointer; }
+:where(body.page-reservations) input:focus,
+:where(body.page-reservations) select:focus {
+  border-color: var(--violet);
+  box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.2);
+}
+
+/* error messages from PHP */
+:where(body.page-reservations) form span:not(.badge) {
+  min-height: 1.4em;
+  margin: 4px 0 12px;
+  font-size: 0.78rem;
+  color: #e74c3c !important;
+}
+:where(body.page-reservations) form > p[style],
+body:where(.page-reservations) > p[style] {
+  grid-column: 1 / -1;
+  width: 100%;
+  max-width: 900px;
+  padding: 10px 14px;
+  font-size: 0.9rem;
+  background: #fdecee;
+  border-left: 4px solid #e74c3c;
+  border-radius: 6px;
+}
+:where(body.page-reservations) form > p[style] { margin-bottom: 16px; }
+:where(body.page-reservations) p[style]:empty { display: none; }
+
+/* ---------- BUTTONS ---------- */
+:where(body.page-reservations) button {
+  padding: 12px 30px;
+  font-family: inherit;
+  font-size: 1rem;
+  font-weight: 600;
+  color: #fff;
+  background: var(--violet);
+  border: 2px solid var(--violet);
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background 0.3s, transform 0.2s, color 0.3s;
+}
+:where(body.page-reservations) button:hover { background: var(--violet-dark); border-color: var(--violet-dark); transform: translateY(-2px); }
+:where(body.page-reservations) button:active { transform: translateY(0); }
+:where(body.page-reservations) button:focus-visible,
+:where(body.page-reservations) a:focus-visible { outline: 3px solid var(--purple); outline-offset: 2px; }
+:where(body.page-reservations) form:has(#client_id) > button { grid-area: 12 / 2; justify-self: end; margin-top: 8px; }
+
+/* "Annuler" (Modifier) and "Retour à la liste" (Ajouter) */
+:where(body.page-reservations) form:has(#client_id) > a,
+body:where(.page-reservations) > form[action="index.php"] button {
+  color: var(--violet);
+  background: #fff;
+  border: 2px solid var(--violet);
+}
+:where(body.page-reservations) form:has(#client_id) > a {
+  grid-area: 12 / 1;
+  justify-self: start;
+  margin-top: 8px;
+  padding: 12px 30px;
+  font-weight: 600;
+  text-decoration: none;
+  border-radius: 8px;
+  transition: background 0.3s, color 0.3s;
+}
+:where(body.page-reservations) form:has(#client_id) > a:hover,
+body:where(.page-reservations) > form[action="index.php"] button:hover { color: #fff; background: var(--violet); }
+
+/* index : "Ajouter une réservation" */
+body:where(.page-reservations) > form[action="Ajouter.php"] button {
+  display: inline-flex;
+  align-items: center;
+  background: linear-gradient(135deg, var(--violet), var(--purple));
+  border: none;
+  box-shadow: 0 6px 16px rgba(102, 126, 234, 0.4);
+}
+body:where(.page-reservations) > form[action="Ajouter.php"] button::before {
+  content: "+";
+  margin-right: 10px;
+  font-size: 1.3rem;
+  line-height: 1;
+}
+
+/* ---------- INDEX : counter ---------- */
+body:where(.page-reservations):has(table) > p {
+  padding: 10px 18px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--night);
+  background: #fff;
+  border-left: 4px solid var(--violet);
+  border-radius: 8px;
+  box-shadow: 0 4px 14px rgba(43, 37, 80, 0.08);
+}
+
+/* ---------- TABLE ---------- */
+:where(body.page-reservations) table {
+  width: 100%;
+  max-width: 1200px;
+  border-collapse: separate;
+  border-spacing: 0;
+  background: #fff;
+  border-radius: 10px;
+  overflow: hidden;
+  box-shadow: 0 10px 30px rgba(43, 37, 80, 0.12);
+  animation: fadeIn 0.5s ease;
+}
+:where(body.page-reservations) th {
+  padding: 18px 12px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  text-align: left;
+  color: #fff;
+  background: var(--night);
+}
+:where(body.page-reservations) td {
+  padding: 14px 12px;
+  font-size: 0.9rem;
+  vertical-align: middle;
+  border-bottom: 1px solid var(--line);
+}
+:where(body.page-reservations) td:first-child { font-weight: 600; color: #8a88a8; }
+:where(body.page-reservations) td:nth-child(4),
+:where(body.page-reservations) td:nth-child(5),
+:where(body.page-reservations) td:nth-child(7) { white-space: nowrap; }
+:where(body.page-reservations) td:nth-child(7) { font-weight: 700; color: var(--night); }
+:where(body.page-reservations) tbody tr { transition: background 0.2s; }
+:where(body.page-reservations) tbody tr:hover { background: #f5f6ff; }
+:where(body.page-reservations) tbody tr:last-child td { border-bottom: none; }
+
+/* status badges (need the <span class="badge ..."> in index.php) */
+:where(body.page-reservations) .badge {
+  display: inline-block;
+  padding: 4px 12px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  white-space: nowrap;
+  border-radius: 20px;
+}
+:where(body.page-reservations) .badge.en_attente { color: #8a5a00; background: #fff1d6; }
+:where(body.page-reservations) .badge.confirmee { color: #176b3a; background: #ddf5e6; }
+:where(body.page-reservations) .badge.annulee { color: #a52834; background: #fdecee; }
+:where(body.page-reservations) .badge.terminee { color: #4a4770; background: #ecebf5; }
+
+/* ---------- ACTION BUTTONS ---------- */
+:where(body.page-reservations) td:last-child { font-size: 0; white-space: nowrap; }
+:where(body.page-reservations) td form { display: inline-block; }
+:where(body.page-reservations) td button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 32px;
+  padding: 0;
+  font-size: 0;
+  border: none;
+  border-radius: 0;
+}
+:where(body.page-reservations) td button:hover { transform: none; filter: brightness(0.92); }
+:where(body.page-reservations) td form:first-child button { border-radius: 6px 0 0 6px; }
+:where(body.page-reservations) td form:last-child button { border-radius: 0 6px 6px 0; }
+:where(body.page-reservations) td button::before {
+  content: "";
+  width: 16px;
+  height: 16px;
+  background: center / contain no-repeat;
+}
+:where(body.page-reservations) td button[name="details"] { background: var(--violet); }
+:where(body.page-reservations) td button[name="modifier"] { background: #f7b955; }
+:where(body.page-reservations) td button[name="supprimer"] { background: #ef6f7a; }
+:where(body.page-reservations) td button[name="details"]::before {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='white'%3E%3Cpath d='M12 4.5C7 4.5 2.7 7.6 1 12c1.7 4.4 6 7.5 11 7.5s9.3-3.1 11-7.5c-1.7-4.4-6-7.5-11-7.5zM12 17a5 5 0 1 1 0-10 5 5 0 0 1 0 10zm0-8a3 3 0 1 0 0 6 3 3 0 0 0 0-6z'/%3E%3C/svg%3E");
+}
+:where(body.page-reservations) td button[name="modifier"]::before {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='white'%3E%3Cpath d='M3 17.25V21h3.75L17.81 9.94l-3.75-3.75L3 17.25zM20.71 7.04a1 1 0 0 0 0-1.41l-2.34-2.34a1 1 0 0 0-1.41 0l-1.83 1.83 3.75 3.75 1.83-1.83z'/%3E%3C/svg%3E");
+}
+:where(body.page-reservations) td button[name="supprimer"]::before {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='white'%3E%3Cpath d='M6 19c0 1.1.9 2 2 2h8c1.1 0 2-.9 2-2V7H6v12zM19 4h-3.5l-1-1h-5l-1 1H5v2h14V4z'/%3E%3C/svg%3E");
+}
+
+/* empty list message */
+:where(body.page-reservations) td[colspan]:last-child {
+  padding: 32px 16px;
+  font-size: 0.95rem;
+  font-weight: 500;
+  text-align: center;
+  white-space: normal;
+  color: #8a88a8;
+}
+
+/* ---------- PAGINATION ---------- */
+body:where(.page-reservations) > table + div {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  max-width: 1200px;
+  margin-top: 0 !important; /* overrides the inline style */
+}
+body:where(.page-reservations) > table + div a,
+body:where(.page-reservations) > table + div strong {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 38px;
+  height: 38px;
+  padding: 0 14px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  text-decoration: none;
+  border: 2px solid var(--line);
+  border-radius: 8px;
+}
+body:where(.page-reservations) > table + div a {
+  color: var(--violet);
+  background: #fff;
+  transition: background 0.3s, color 0.3s, border-color 0.3s, transform 0.2s;
+}
+body:where(.page-reservations) > table + div a:hover {
+  color: #fff;
+  background: var(--violet);
+  border-color: var(--violet);
+  transform: translateY(-2px);
+}
+body:where(.page-reservations) > table + div strong {
+  color: #fff;
+  background: linear-gradient(135deg, var(--violet), var(--purple));
+  border-color: transparent;
+  box-shadow: 0 6px 16px rgba(102, 126, 234, 0.4);
+}
+
+/* ---------- DETAILS (for details.php : <ul><li><strong>...</strong> ...</li></ul>) ---------- */
+body:where(.page-reservations) > ul {
+  list-style: none;
+  width: 100%;
+  max-width: 560px;
+  padding: 10px 28px;
+  background: #fff;
+  border-radius: 12px;
+  box-shadow: 0 10px 30px rgba(43, 37, 80, 0.12);
+  animation: fadeIn 0.5s ease;
+}
+body:where(.page-reservations) > ul li {
+  display: flex;
+  gap: 12px;
+  padding: 14px 0;
+  border-bottom: 1px solid var(--line);
+  word-break: break-word;
+}
+body:where(.page-reservations) > ul li:last-child { border-bottom: none; }
+body:where(.page-reservations) > ul li strong { flex: 0 0 130px; font-size: 0.85rem; color: var(--violet); }
+/* ---------- SMALLER SCREENS ---------- */
+@media (max-width: 1200px) {
+  :where(body.page-reservations) table { display: block; overflow-x: auto; }
+}
+@media (max-width: 900px) {
+  body:where(.page-reservations),
+  body:where(.page-reservations):has(.sidebar) { padding: calc(var(--topbar) + 24px) 16px 32px; }
+  body:where(.page-reservations):has(.sidebar)::before { display: none; }
+  body:where(.page-reservations)::after,
+  body:where(.page-reservations):has(.sidebar)::after { left: 0; padding: 0 16px; }
+  :where(body.page-reservations) .sidebar { position: static; width: 100%; flex-direction: row; flex-wrap: wrap; align-items: center; padding: 0; }
+  :where(body.page-reservations) .sidebar ul { margin: 0; padding: 0; border: none; }
+  :where(body.page-reservations) .sidebar > a:not([href$="reservations/index.php"]):not([href="index.php"]),
+  :where(body.page-reservations) .sidebar ul a { color: var(--night); background: #fff; }
+}
+@media (max-width: 600px) {
+  :where(body.page-reservations) form:has(#client_id) { display: flex; flex-direction: column; padding: 20px 16px; }
+  :where(body.page-reservations) form:has(#client_id) > button,
+  :where(body.page-reservations) form:has(#client_id) > a { align-self: stretch; text-align: center; }
+}
+
+/* =====================================================
+   CONFIRMATION DE SUPPRESSION  —  <body class="page-delete">
+   ===================================================== */
+body:where(.page-delete) {
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 24px;
+  font-family: "Segoe UI", sans-serif;
+  color: #444;
+  background: var(--page);
+}
+
+/* ---------- TOP BAR ---------- */
+body:where(.page-delete)::before {
+  content: "Hotel Administration";
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  height: 60px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-family: 'Montserrat', sans-serif;
+  font-size: 0.85rem;
+  font-weight: 700;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: #fff;
+  background: linear-gradient(135deg, var(--violet), var(--purple));
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.18);
+}
+
+/* ---------- BUTTONS ---------- */
+:where(body.page-delete) button {
+  width: 100%;
+  padding: 13px 26px;
+  font-family: inherit;
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: #fff;
+  background: var(--danger);
+  border: 2px solid var(--danger);
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background 0.3s, border-color 0.3s, color 0.3s, transform 0.2s;
+}
+:where(body.page-delete) button:hover { background: var(--danger-dark); border-color: var(--danger-dark); transform: translateY(-2px); }
+:where(body.page-delete) button:active { transform: translateY(0); }
+:where(body.page-delete) button:focus-visible { outline: 3px solid var(--purple); outline-offset: 2px; }
+
+/* bouton "Supprimer" qui ouvre le popup */
+body:where(.page-delete) > button {
+  width: auto;
+  padding: 15px 42px;
+  box-shadow: 0 8px 20px rgba(239, 111, 122, 0.4);
+}
+
+/* ---------- POPUP ---------- */
+:where(body.page-delete) #my-popup {
+  /* centrage */
+  position: fixed;
+  inset: 0;
+  margin: auto;
+  width: min(420px, calc(100% - 32px));
+  height: fit-content;
+  padding: 32px 28px 28px;
+  text-align: center;
+  color: #444;
+  background: #fff;
+  border: none;
+  border-top: 5px solid var(--danger);
+  border-radius: 14px;
+  box-shadow: 0 24px 60px rgba(28, 23, 54, 0.35);
+}
+
+/* display seulement quand il est ouvert, sinon il reste visible */
+:where(body.page-delete) #my-popup:popover-open {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  animation: popIn 0.25s ease;
+}
+:where(body.page-delete) #my-popup::backdrop {
+  background: rgba(28, 23, 54, 0.6);
+  backdrop-filter: blur(3px);
+}
+
+/* icône poubelle */
+:where(body.page-delete) #my-popup::before {
+  content: "";
+  width: 100%;
+  height: 64px;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Ccircle cx='12' cy='12' r='12' fill='%23fdecee'/%3E%3Cpath transform='translate(5.4 5.4) scale(.55)' fill='%23ef6f7a' d='M6 19c0 1.1.9 2 2 2h8c1.1 0 2-.9 2-2V7H6v12zM19 4h-3.5l-1-1h-5l-1 1H5v2h14V4z'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+:where(body.page-delete) #my-popup h3 {
+  width: 100%;
+  font-family: 'Montserrat', sans-serif;
+  font-size: 1.3rem;
+  color: var(--night);
+}
+:where(body.page-delete) #my-popup p {
+  width: 100%;
+  margin-bottom: 10px;
+  font-size: 0.95rem;
+  line-height: 1.5;
+}
+
+/* les deux boutons côte à côte */
+:where(body.page-delete) #my-popup form,
+:where(body.page-delete) #my-popup > button { flex: 1 1 150px; }
+:where(body.page-delete) #my-popup form { order: 2; }
+
+/* "Annuler" */
+:where(body.page-delete) #my-popup > button {
+  order: 1;
+  color: var(--night);
+  background: #fff;
+  border-color: var(--line);
+}
+:where(body.page-delete) #my-popup > button:hover { color: var(--violet); background: #f5f6ff; border-color: var(--violet); }
+
+/* =====================================================
+   ANIMATIONS (shared)
+   ===================================================== */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(20px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+@keyframes loginFadeIn {
+  from { opacity: 0; transform: translateY(30px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+@keyframes popIn {
+  from { opacity: 0; transform: scale(0.92); }
+  to   { opacity: 1; transform: scale(1); }
+}
+@keyframes shake {
+  25% { transform: translateX(-5px); }
+  75% { transform: translateX(5px); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * { animation: none !important; transition: none !important; }
+}
+
+/* =====================================================
+   COLORED CONFIRMATION BUTTONS
+   ===================================================== */
+/* Ajouter : green */
+:is(body.page-clients, body.page-chambres, body.page-reservations) form > button[name="ajouter"] {
+  color: #fff;
+  background: #1e8449;
+  border: 2px solid #1e8449;
+}
+/* Modifier : orange (not the small icons in the tables) */
+:is(body.page-clients, body.page-chambres) form > button[name="modifier"]:not(td *),
+body.page-reservations form:has(#client_id) > button:not([name="ajouter"]) {
+  color: #2b2550;
+  background: #f7b955;
+  border: 2px solid #f7b955;
+}
+:is(body.page-clients, body.page-chambres, body.page-reservations) form > button[name="ajouter"]:hover,
+:is(body.page-clients, body.page-chambres) form > button[name="modifier"]:not(td *):hover,
+body.page-reservations form:has(#client_id) > button:not([name="ajouter"]):hover {
+  filter: brightness(0.92);
+}
+/* delete popup : "Oui, supprimer" stays red, "Annuler" becomes violet */
+body.page-delete #my-popup > button {
+  color: #fff;
+  background: #5568d3;
+  border-color: #5568d3;
+}
+body.page-delete #my-popup > button:hover {
+  color: #fff;
+  background: #4455b8;
+  border-color: #4455b8;
+}
+
+
+/* =====================================================
+   LOG OUT (bottom of the menu, all pages)
+   ===================================================== */
+body[class^="page-"] .sidebar > a[href$="logout.php"] {
+  display: flex;
+  flex-shrink: 0;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 16px;
+  font-size: 0.95rem;
+  font-weight: 600;
+  text-transform: capitalize;
+  text-decoration: none;
+  color: #ff9aa3;
+  background: rgba(239, 111, 122, 0.12);
+  border: 2px solid rgba(239, 111, 122, 0.55);
+  border-radius: 8px;
+  transition: background 0.3s, color 0.3s, border-color 0.3s;
+}
+/* icon */
+body[class^="page-"] .sidebar > a[href$="logout.php"]::before {
+  content: "";
+  width: 18px;
+  height: 18px;
+  background: currentColor;
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9'/%3E%3C/svg%3E") center / contain no-repeat;
+          mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+body[class^="page-"] .sidebar > a[href$="logout.php"]:hover {
+  color: #fff;
+  background: #d9535f;
+  border-color: #d9535f;
+}
+/* computer : push it to the bottom */
+@media (min-width: 901px) {
+  body[class^="page-"] .sidebar { bottom: 0; padding-bottom: 18px; overflow-y: auto; }
+  body[class^="page-"] .sidebar > a[href$="logout.php"] { margin-top: auto; }
+}
+/* phone : red button on the light background */
+@media (max-width: 900px) {
+  body[class^="page-"] .sidebar > a[href$="logout.php"] {
+    margin-left: auto;
+    padding: 9px 14px;
+    font-size: 0.85rem;
+    color: #fff;
+    background: #d9535f;
+    border-color: #d9535f;
+  }
+}
