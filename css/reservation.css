@@ -1,0 +1,468 @@
+/* ============ reservation.css — same theme as client.css / chambre.css ============ */
+/* Pages: index.php, Ajouter.php, Modifier.php, details.php */
+
+@import url('https://fonts.googleapis.com/css2?family=Great+Vibes&family=Montserrat:wght@500;700&display=swap');
+
+:root {
+  --violet: #667eea;
+  --violet-dark: #5568d3;
+  --purple: #764ba2;
+  --night: #2b2550;
+  --night-deep: #1c1736;
+  --page: #f2f3fa;
+  --line: #e8e9f3;
+  --sidebar: 240px;
+  --topbar: 60px;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 18px;
+  padding: calc(var(--topbar) + 32px) 32px 40px;
+  font-family: "Segoe UI", sans-serif;
+  color: #444;
+  background: var(--page);
+}
+/* pages with the menu keep room for it */
+body:has(.sidebar) {
+  align-items: flex-start;
+  padding-left: calc(var(--sidebar) + 32px);
+}
+
+/* ---------- SIDEBAR ---------- */
+body:has(.sidebar)::before {
+  content: "Admin Panel";
+  position: fixed;
+  top: 0; left: 0; bottom: 0;
+  width: var(--sidebar);
+  padding-top: 14px;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  font-family: 'Great Vibes', cursive;
+  font-size: 2.3rem;
+  line-height: 34px;
+  color: #fff;
+  text-shadow: 2px 3px 8px rgba(0, 0, 0, 0.35);
+  background: linear-gradient(180deg, var(--night), var(--night-deep));
+  border-right: 3px solid var(--purple);
+  z-index: 20;
+}
+.sidebar {
+  position: fixed;
+  top: 80px; left: 0;
+  width: var(--sidebar);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 0 14px;
+  z-index: 30;
+}
+.sidebar a {
+  display: block;
+  padding: 12px 16px;
+  font-size: 0.95rem;
+  font-weight: 600;
+  text-decoration: none;
+  color: #c9c6e3;
+  border-radius: 8px;
+  transition: background 0.3s, color 0.3s;
+}
+.sidebar a:hover { color: #fff; background: rgba(255, 255, 255, 0.1); }
+.sidebar ul {
+  list-style: none;
+  margin-left: 16px;
+  border-left: 2px solid rgba(255, 255, 255, 0.15);
+  padding-left: 8px;
+}
+.sidebar ul a { padding: 9px 12px; font-size: 0.85rem; font-weight: 500; }
+/* current section */
+.sidebar > a[href="index.php"],
+.sidebar > a[href="../reservations/index.php"] {
+  color: #fff;
+  background: linear-gradient(135deg, var(--violet), var(--purple));
+}
+
+/* ---------- TOP BAR ---------- */
+body::after {
+  content: "Hotel Administration";
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  height: var(--topbar);
+  padding: 0 32px;
+  display: flex;
+  align-items: center;
+  font-family: 'Montserrat', sans-serif;
+  font-size: 0.85rem;
+  font-weight: 700;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  white-space: pre;
+  color: #fff;
+  background: linear-gradient(135deg, var(--violet), var(--purple));
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.18);
+  z-index: 10;
+}
+body:has(.sidebar)::after               { left: var(--sidebar); }
+body:has(table)::after                  { content: "Réservations"; }
+body:has(button[name="ajouter"])::after { content: "Réservations  /  Ajouter"; }
+body:has(> h2)::after                   { content: "Réservations  /  Modifier"; }
+body:has(> ul)::after                   { content: "Réservations  /  Détails"; }
+
+/* ---------- PAGE TITLES ---------- */
+h1, h2 {
+  width: 100%;
+  max-width: 900px;
+  padding-bottom: 14px;
+  font-family: 'Montserrat', sans-serif;
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--night);
+  border-bottom: 3px solid var(--violet);
+}
+
+/* ---------- FORM CARD (Ajouter / Modifier) : 2 columns ---------- */
+form:has(#client_id) {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: 24px;
+  align-content: start;
+  width: 100%;
+  max-width: 900px;
+  padding: 26px 30px 30px;
+  background: #fff;
+  border-radius: 12px;
+  box-shadow: 0 10px 30px rgba(43, 37, 80, 0.12);
+  animation: fadeIn 0.5s ease;
+}
+form br { display: none; }
+form:has(#client_id) > h1 { grid-column: 1 / -1; margin-bottom: 20px; }
+
+/* each label / field / error goes to its own cell */
+label[for="client_id"]        { grid-area: 3 / 1; }
+#client_id                    { grid-area: 4 / 1; }
+#client_id + span             { grid-area: 5 / 1; }
+label[for="room_id"]          { grid-area: 3 / 2; }
+#room_id                      { grid-area: 4 / 2; }
+#room_id + span               { grid-area: 5 / 2; }
+label[for="date_arrivee"]     { grid-area: 6 / 1; }
+#date_arrivee                 { grid-area: 7 / 1; }
+#date_arrivee + span          { grid-area: 8 / 1; }
+label[for="date_depart"]      { grid-area: 6 / 2; }
+#date_depart                  { grid-area: 7 / 2; }
+#date_depart + span           { grid-area: 8 / 2; }
+label[for="nombre_personnes"] { grid-area: 9 / 1; }
+#nombre_personnes             { grid-area: 10 / 1; }
+#nombre_personnes + span      { grid-area: 11 / 1; }
+label[for="status"]           { grid-area: 9 / 2; }
+#status                       { grid-area: 10 / 2; }
+#status + span                { grid-area: 11 / 2; }
+
+label {
+  margin-bottom: 6px;
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+input:not([type="hidden"]),
+select {
+  width: 100%;
+  min-width: 0;
+  height: 48px;
+  padding: 0 12px;
+  font-family: inherit;
+  font-size: 0.95rem;
+  color: #333;
+  background-color: #fff;
+  border: 2px solid #ddd;
+  border-radius: 8px;
+  outline: none;
+  transition: border-color 0.3s, box-shadow 0.3s;
+}
+select { cursor: pointer; }
+input:focus,
+select:focus {
+  border-color: var(--violet);
+  box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.2);
+}
+
+/* error messages from PHP */
+form span:not(.badge) {
+  min-height: 1.4em;
+  margin: 4px 0 12px;
+  font-size: 0.78rem;
+  color: #e74c3c !important;
+}
+form > p[style],
+body > p[style] {
+  grid-column: 1 / -1;
+  width: 100%;
+  max-width: 900px;
+  padding: 10px 14px;
+  font-size: 0.9rem;
+  background: #fdecee;
+  border-left: 4px solid #e74c3c;
+  border-radius: 6px;
+}
+form > p[style] { margin-bottom: 16px; }
+p[style]:empty { display: none; }
+
+/* ---------- BUTTONS ---------- */
+button {
+  padding: 12px 30px;
+  font-family: inherit;
+  font-size: 1rem;
+  font-weight: 600;
+  color: #fff;
+  background: var(--violet);
+  border: 2px solid var(--violet);
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background 0.3s, transform 0.2s, color 0.3s;
+}
+button:hover  { background: var(--violet-dark); border-color: var(--violet-dark); transform: translateY(-2px); }
+button:active { transform: translateY(0); }
+button:focus-visible,
+a:focus-visible { outline: 3px solid var(--purple); outline-offset: 2px; }
+
+form:has(#client_id) > button { grid-area: 12 / 2; justify-self: end; margin-top: 8px; }
+
+/* "Annuler" (Modifier) and "Retour à la liste" (Ajouter) */
+form:has(#client_id) > a,
+body > form[action="index.php"] button {
+  color: var(--violet);
+  background: #fff;
+  border: 2px solid var(--violet);
+}
+form:has(#client_id) > a {
+  grid-area: 12 / 1;
+  justify-self: start;
+  margin-top: 8px;
+  padding: 12px 30px;
+  font-weight: 600;
+  text-decoration: none;
+  border-radius: 8px;
+  transition: background 0.3s, color 0.3s;
+}
+form:has(#client_id) > a:hover,
+body > form[action="index.php"] button:hover { color: #fff; background: var(--violet); }
+
+/* index : "Ajouter une réservation" */
+body > form[action="Ajouter.php"] button {
+  display: inline-flex;
+  align-items: center;
+  background: linear-gradient(135deg, var(--violet), var(--purple));
+  border: none;
+  box-shadow: 0 6px 16px rgba(102, 126, 234, 0.4);
+}
+body > form[action="Ajouter.php"] button::before {
+  content: "+";
+  margin-right: 10px;
+  font-size: 1.3rem;
+  line-height: 1;
+}
+
+/* ---------- INDEX : counter ---------- */
+body:has(table) > p {
+  padding: 10px 18px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--night);
+  background: #fff;
+  border-left: 4px solid var(--violet);
+  border-radius: 8px;
+  box-shadow: 0 4px 14px rgba(43, 37, 80, 0.08);
+}
+
+/* ---------- TABLE ---------- */
+table {
+  width: 100%;
+  max-width: 1200px;
+  border-collapse: separate;
+  border-spacing: 0;
+  background: #fff;
+  border-radius: 10px;
+  overflow: hidden;
+  box-shadow: 0 10px 30px rgba(43, 37, 80, 0.12);
+  animation: fadeIn 0.5s ease;
+}
+th {
+  padding: 18px 12px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  text-align: left;
+  color: #fff;
+  background: var(--night);
+}
+td {
+  padding: 14px 12px;
+  font-size: 0.9rem;
+  vertical-align: middle;
+  border-bottom: 1px solid var(--line);
+}
+td:first-child { font-weight: 600; color: #8a88a8; }
+td:nth-child(4), td:nth-child(5), td:nth-child(7) { white-space: nowrap; }
+td:nth-child(7) { font-weight: 700; color: var(--night); }
+tbody tr { transition: background 0.2s; }
+tbody tr:hover { background: #f5f6ff; }
+tbody tr:last-child td { border-bottom: none; }
+
+/* status badges (need the <span class="badge ..."> in index.php) */
+.badge {
+  display: inline-block;
+  padding: 4px 12px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  white-space: nowrap;
+  border-radius: 20px;
+}
+.badge.en_attente { color: #8a5a00; background: #fff1d6; }
+.badge.confirmee  { color: #176b3a; background: #ddf5e6; }
+.badge.annulee    { color: #a52834; background: #fdecee; }
+.badge.terminee   { color: #4a4770; background: #ecebf5; }
+
+/* ---------- ACTION BUTTONS ---------- */
+td:last-child { font-size: 0; white-space: nowrap; }
+td form { display: inline-block; }
+td button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 32px;
+  padding: 0;
+  font-size: 0;
+  border: none;
+  border-radius: 0;
+}
+td button:hover { transform: none; filter: brightness(0.92); }
+td form:first-child button { border-radius: 6px 0 0 6px; }
+td form:last-child button  { border-radius: 0 6px 6px 0; }
+td button::before {
+  content: "";
+  width: 16px;
+  height: 16px;
+  background: center / contain no-repeat;
+}
+td button[name="details"]   { background: var(--violet); }
+td button[name="modifier"]  { background: #f7b955; }
+td button[name="supprimer"] { background: #ef6f7a; }
+
+td button[name="details"]::before {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='white'%3E%3Cpath d='M12 4.5C7 4.5 2.7 7.6 1 12c1.7 4.4 6 7.5 11 7.5s9.3-3.1 11-7.5c-1.7-4.4-6-7.5-11-7.5zM12 17a5 5 0 1 1 0-10 5 5 0 0 1 0 10zm0-8a3 3 0 1 0 0 6 3 3 0 0 0 0-6z'/%3E%3C/svg%3E");
+}
+td button[name="modifier"]::before {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='white'%3E%3Cpath d='M3 17.25V21h3.75L17.81 9.94l-3.75-3.75L3 17.25zM20.71 7.04a1 1 0 0 0 0-1.41l-2.34-2.34a1 1 0 0 0-1.41 0l-1.83 1.83 3.75 3.75 1.83-1.83z'/%3E%3C/svg%3E");
+}
+td button[name="supprimer"]::before {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='white'%3E%3Cpath d='M6 19c0 1.1.9 2 2 2h8c1.1 0 2-.9 2-2V7H6v12zM19 4h-3.5l-1-1h-5l-1 1H5v2h14V4z'/%3E%3C/svg%3E");
+}
+
+/* empty list message */
+td[colspan]:last-child {
+  padding: 32px 16px;
+  font-size: 0.95rem;
+  font-weight: 500;
+  text-align: center;
+  white-space: normal;
+  color: #8a88a8;
+}
+
+/* ---------- PAGINATION ---------- */
+body > table + div {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  max-width: 1200px;
+  margin-top: 0 !important; /* overrides the inline style */
+}
+body > table + div a,
+body > table + div strong {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 38px;
+  height: 38px;
+  padding: 0 14px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  text-decoration: none;
+  border: 2px solid var(--line);
+  border-radius: 8px;
+}
+body > table + div a {
+  color: var(--violet);
+  background: #fff;
+  transition: background 0.3s, color 0.3s, border-color 0.3s, transform 0.2s;
+}
+body > table + div a:hover {
+  color: #fff;
+  background: var(--violet);
+  border-color: var(--violet);
+  transform: translateY(-2px);
+}
+body > table + div strong {
+  color: #fff;
+  background: linear-gradient(135deg, var(--violet), var(--purple));
+  border-color: transparent;
+  box-shadow: 0 6px 16px rgba(102, 126, 234, 0.4);
+}
+
+/* ---------- DETAILS (for details.php : <ul><li><strong>...</strong> ...</li></ul>) ---------- */
+body > ul {
+  list-style: none;
+  width: 100%;
+  max-width: 560px;
+  padding: 10px 28px;
+  background: #fff;
+  border-radius: 12px;
+  box-shadow: 0 10px 30px rgba(43, 37, 80, 0.12);
+  animation: fadeIn 0.5s ease;
+}
+body > ul li {
+  display: flex;
+  gap: 12px;
+  padding: 14px 0;
+  border-bottom: 1px solid var(--line);
+  word-break: break-word;
+}
+body > ul li:last-child { border-bottom: none; }
+body > ul li strong { flex: 0 0 130px; font-size: 0.85rem; color: var(--violet); }
+
+/* ---------- ANIMATIONS ---------- */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(20px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+@media (prefers-reduced-motion: reduce) {
+  * { animation: none !important; transition: none !important; }
+}
+
+/* ---------- SMALLER SCREENS ---------- */
+@media (max-width: 1200px) {
+  table { display: block; overflow-x: auto; }
+}
+@media (max-width: 900px) {
+  body,
+  body:has(.sidebar) { padding: calc(var(--topbar) + 24px) 16px 32px; }
+  body:has(.sidebar)::before { display: none; }
+  body::after,
+  body:has(.sidebar)::after { left: 0; padding: 0 16px; }
+  .sidebar { position: static; width: 100%; flex-direction: row; flex-wrap: wrap; align-items: center; padding: 0; }
+  .sidebar ul { margin: 0; padding: 0; border: none; }
+  .sidebar > a:not([href$="reservations/index.php"]):not([href="index.php"]),
+  .sidebar ul a { color: var(--night); background: #fff; }
+}
+@media (max-width: 600px) {
+  form:has(#client_id) { display: flex; flex-direction: column; padding: 20px 16px; }
+  form:has(#client_id) > button,
+  form:has(#client_id) > a { align-self: stretch; text-align: center; }
+}
